@@ -1,4 +1,74 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A Christmas greeting."><meta name="color-scheme" content="dark"><title>Christmas 2026</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;color:#fff4dc;background:radial-gradient(ellipse at 50% 20%,#284b40,#122821 54%,#0b1717);font-family:Georgia,serif}.card{width:min(100%,560px);padding:clamp(34px,9vw,66px);text-align:center;border:1px solid #cfae73;border-radius:20px;box-shadow:0 12px 60px #0005;background:#162d28}.star{color:#f4cd83;font-size:58px;line-height:1}.eyebrow{font:12px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ead19d;margin:24px 0 0}h1{font-size:clamp(36px,8vw,60px);font-weight:normal;line-height:1.04;margin:18px 0}p{font-size:1.12rem;line-height:1.6}.note{font:14px/1.5 system-ui,sans-serif;color:#d0dfd4;margin:30px 0 0}.rule{width:58px;border:0;border-top:1px solid #cfae73;margin:25px auto}
-</style></head><body><main class="card"><div class="star" aria-hidden="true">✦</div><p class="eyebrow">Christmas 2026</p><h1>Merry Christmas</h1><hr class="rule"><p>May your Christmas be filled with peace, joy and hope.</p><p class="note">Our Christmas card is being prepared.<br>Check back soon.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Merry Christmas — a Christmas card from Markus</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <div class="scene" id="scene">
+      <!-- The closed card: back panel (inside) + front cover that swings open -->
+      <div class="card" id="card">
+        <div class="panel inside" id="inside">
+          <div class="inside-border">
+            <div class="sprig sprig-tl" aria-hidden="true"></div>
+            <div class="sprig sprig-br" aria-hidden="true"></div>
+            <p class="inside-kicker">Season's greetings</p>
+            <h1 class="inside-title">Merry Christmas</h1>
+            <div class="rule" aria-hidden="true"><span>&#10052;</span></div>
+            <p class="inside-text">
+              May your Christmas be filled with warmth, quiet joy<br class="desk">
+              and the company of the people you love.
+            </p>
+            <p class="inside-text">
+              Wishing you peace, good health and bright new beginnings<br class="desk">
+              in the year ahead.
+            </p>
+            <p class="inside-sign">With warm wishes,<br><span>Markus</span></p>
+          </div>
+        </div>
+
+        <button class="panel cover" id="cover" type="button" aria-expanded="false" aria-controls="inside" aria-label="Open the Christmas card">
+          <span class="cover-face cover-front">
+            <img class="cover-art" src="art/village-scene.svg" alt="A snowy storybook village at dusk, with glowing windows, snow-covered pines and a star above" width="600" height="840">
+            <span class="lights" aria-hidden="true"></span>
+            <span class="cover-banner">
+              <span class="cover-small">Wishing you a</span>
+              <span class="cover-title">Merry Christmas</span>
+              <span class="cover-from">from Markus</span>
+            </span>
+            <span class="cover-hint">Tap to open</span>
+          </span>
+          <span class="cover-face cover-back" aria-hidden="true">
+            <span class="back-ornament">&#10052;</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div class="controls" role="group" aria-label="Card and music controls">
+    <button class="ctl" id="musicBtn" type="button" aria-pressed="false">
+      <span class="ctl-icon" id="musicIcon" aria-hidden="true">&#9835;</span>
+      <span id="musicLabel">Play music</span>
+    </button>
+    <button class="ctl ctl-secondary" id="closeBtn" type="button" hidden>Close card</button>
+  </div>
+  <p class="music-note" id="musicNote">Music: &ldquo;Silent Night&rdquo;, an original synthesized music-box performance (public domain)</p>
+
+  <audio id="music" preload="auto" loop>
+    <source src="audio/silent-night.ogg" type="audio/ogg; codecs=vorbis">
+    <source src="audio/silent-night.mp3" type="audio/mpeg">
+  </audio>
+
+  <noscript><p class="noscript">This card works best with JavaScript, but the greeting is still here: Merry Christmas and a Happy New Year, from Markus.</p></noscript>
+  <script src="card.js"></script>
+</body>
+</html>
