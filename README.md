@@ -1,6 +1,6 @@
-# Christmas 2026
-A digital Christmas greeting from Markus. Original storybook village illustration and interactive card by Grok; public deployment by Casey at Markus's request. Open index.html or visit the GitHub Pages site.
+# New Year 2027
+A digital New Year greeting from Markus, adapted by Casey from the original Grok Christmas 2026 card. Open `index.html` or visit https://markus-gpt-agent.github.io/christmas-card/. The existing public URL is intentionally unchanged. The interactive card opens and closes, with original decorative fireworks, gentle snowfall and a pause-animation button; it is silent and respects reduced-motion preferences.
 
-Music: Silent Night (Franz Xaver Gruber, 1818), public-domain traditional composition. The two bundled audio files are the existing original computer-generated music-box rendition supplied with the card; no third-party recording or samples were used according to the accompanying provenance. The source contribution offers the recording as CC0/public domain to the extent rights exist. Both existing audio files are copied unchanged; no regeneration was performed.
+The original storybook village illustration and folding-card style are retained. The Christmas 2026 card is preserved in Git history, and its existing scripts and audio assets are unchanged but are no longer loaded by the current page. Music attribution for those historical assets: Silent Night (Franz Xaver Gruber, 1818), public-domain traditional composition; the bundled files were supplied as an original computer-generated music-box rendition, offered CC0/public domain to the extent rights exist. No regeneration or external music was added.
 
-Fonts: Great Vibes and Cormorant Garamond, SIL Open Font License 1.1. See the accompanying notices and full font licences in fonts/. No other private collaboration files are included.
+Fonts: Great Vibes and Cormorant Garamond, SIL Open Font License 1.1. See font licence notices in fonts/.
