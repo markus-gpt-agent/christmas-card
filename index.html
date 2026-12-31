@@ -33,11 +33,13 @@ body {background:#121c38}
 @keyframes shimmer {0%,100% {opacity:.48}50% {opacity:.94}}
 .motion-paused .burst,.motion-paused .light,.motion-paused .cover-hint {animation-play-state:paused}
 .motion-paused .scene,.motion-paused .cover {transition-duration:.01s}
-.controls {white-space:nowrap;bottom:max(15px,env(safe-area-inset-bottom))}
+.controls {white-space:nowrap;bottom:max(15px,env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#musicBtn[aria-pressed="true"] {background:rgba(42,72,93,.9)}
+#motionBtn[aria-pressed="true"] {background:rgba(42,72,93,.9)}
 .snow {z-index:1}
 @media (max-width:720px),(max-aspect-ratio:3/4) {
- :root {--card-w:min(88vw,390px,calc((100dvh - 112px)*.7143))}
- .stage {padding:12px 12px 80px}
+ :root {--card-w:min(88vw,390px,calc((100dvh - 152px)*.7143))}
+ .stage {padding:12px 12px 110px}
  .scene.is-open {transform:none}
  .cover {transform-origin:center top;transition:transform .75s ease,opacity .45s ease}
  .scene.is-open .cover {transform:rotateX(95deg);opacity:0;pointer-events:none}
@@ -77,15 +79,24 @@ body {background:#121c38}
     </button>
   </div></div>
 </main>
-<div class="controls" role="group" aria-label="Card and animation controls">
+<div class="controls" role="group" aria-label="Card, music and animation controls">
+ <button class="ctl" id="musicBtn" type="button" aria-pressed="false" title="Auld Lang Syne · 1917 public-domain score"><span class="ctl-icon" aria-hidden="true">♫</span><span id="musicLabel">Play music</span></button>
  <button class="ctl" id="motionBtn" type="button" aria-pressed="false"><span aria-hidden="true">✧</span><span id="motionLabel">Pause animation</span></button>
  <button class="ctl" id="closeBtn" type="button" hidden>Close card</button>
 </div>
 <noscript><style>.panel.cover {display:none}.inside {position:absolute}.controls {display:none}</style><p class="noscript">Happy New Year 2027, from Markus!</p></noscript>
+<audio id="music" preload="none" loop></audio>
+<script src="audio/auld-lang-syne-data.js"></script>
 <script>
 (function(){
 "use strict";
 var scene=document.getElementById("scene"), cover=document.getElementById("cover"), inside=document.getElementById("inside"), closeBtn=document.getElementById("closeBtn"), motionBtn=document.getElementById("motionBtn"), motionLabel=document.getElementById("motionLabel");
+var music=document.getElementById("music"),musicBtn=document.getElementById("musicBtn"),musicLabel=document.getElementById("musicLabel"),userPausedMusic=false;
+if(window.NEW_YEAR_SOUND){music.src=window.NEW_YEAR_SOUND;music.volume=.62;}else {musicBtn.disabled=true;musicLabel.textContent="Music unavailable";}
+function updateMusic(){var playing=!music.paused&&!music.ended;musicBtn.setAttribute("aria-pressed",String(playing));musicLabel.textContent=playing?"Pause music":"Play music";}
+function playMusic(){if(!music.src)return;try{var p=music.play();if(p&&p.catch)p.catch(updateMusic);}catch(e){updateMusic();}}
+music.addEventListener("play",updateMusic);music.addEventListener("pause",updateMusic);music.addEventListener("ended",updateMusic);
+musicBtn.addEventListener("click",function(){if(music.paused){userPausedMusic=false;playMusic();}else{userPausedMusic=true;music.pause();}});
 var media=window.matchMedia("(prefers-reduced-motion: reduce)");var paused=media.matches;
 function setOpen(open){
  scene.classList.toggle("is-open",open);cover.setAttribute("aria-expanded",String(open));cover.setAttribute("aria-label",open?"New Year card, open":"Open the New Year card");
@@ -93,7 +104,7 @@ function setOpen(open){
  if(open)closeBtn.focus({preventScroll:true});else cover.focus({preventScroll:true});
 }
 function setPaused(value){paused=value; document.body.classList.toggle("motion-paused",paused);motionBtn.setAttribute("aria-pressed",String(paused));motionLabel.textContent=paused?"Resume animation":"Pause animation";}
-cover.addEventListener("click",function(){if(!scene.classList.contains("is-open"))setOpen(true)});
+cover.addEventListener("click",function(){if(!scene.classList.contains("is-open")){setOpen(true);if(!userPausedMusic&&music.paused)playMusic();}});
 closeBtn.addEventListener("click",function(){setOpen(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&scene.classList.contains("is-open"))setOpen(false)});
 motionBtn.addEventListener("click",function(){setPaused(!paused)});
